@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="nav_book">SNCFT - Réserver</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="reserver.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav_left"><a href="Accueil.html"><img src="sncft.png" alt="SNCFT Logo"></a></div>
+        <div class="links">
+            <ul>
+                <li><a href="Accueil.html" data-key="nav_home">Accueil</a></li>
+                <li><a href="Horaires.html" data-key="nav_schedule">Horaires</a></li>
+                <li><a href="Réserver.html" class="active" data-key="nav_book">Réserver</a></li>
+                <li><a href="Réseau.html" data-key="nav_network">Réseau</a></li>
+                <li><a href="About_us.html" data-key="nav_about">About us</a></li>
+            </ul>
+        </div>
+        <div class="nav_right">
+            <select id="lang_select">
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+            </select>
+            <div class="user-menu">
+                <div class="user-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="profile-dropdown">
+                    <div class="profile-header">
+                        <div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
+                        <div class="profile-info">
+                            <p class="profile-name" id="profile_name" data-key="profile_guest">Invité</p>
+                            <p class="profile-email" id="profile_email"></p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="profile-links">
+                        <a href="Profil.html" id="profile_page_link" style="display:none;"><i class="fa-solid fa-user-circle"></i> <span data-key="nav_profile">Mon Profil</span></a>
+                        <a href="Profil.html" id="profile_billets" style="display:none;"><i class="fa-solid fa-ticket"></i> <span data-key="profile_reservations">Mes Réservations</span></a>
+                        <a href="connexion.html" id="profile_link"><i class="fa-solid fa-right-to-bracket"></i> <span data-key="profile_login">Se connecter</span></a>
+                        <a href="#" id="profile_logout" style="display:none;" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> <span data-key="profile_logout">Se déconnecter</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="main">
+        <h1 data-key="res_title">Réservez votre billet</h1>
+        <p class="subtitle" data-key="res_subtitle">Garantissez votre place en quelques clics</p>
+        
+        <div class="container container-large">
+            <form action="">
+                <div class="form-row">
+                    <div class="input-group">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input type="text" data-key="placeholder_from" placeholder="Gare de départ" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-location-arrow"></i>
+                        <input type="text" data-key="placeholder_to" placeholder="Gare d'arrivée" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <input type="date" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-users"></i>
+                        <input type="number" data-key="placeholder_passengers" placeholder="Nombre de passagers" min="1" max="10" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-star"></i>
+                    <select class="form-select" required>
+                        <option value="" disabled selected data-key="class_placeholder">Choisissez votre classe</option>
+                        <option value="1" data-key="class_1">1ère Classe - Confort Plus</option>
+                        <option value="2" data-key="class_2">2ème Classe - Standard</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-box" style="margin-top: 25px;">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms" data-key="res_terms">J'accepte les conditions de voyage SNCFT</label>
+                </div>
+
+                <button type="submit" class="btn" style="margin-top: 10px;" data-key="res_btn_confirm">Confirmer la réservation</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

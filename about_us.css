@@ -1,0 +1,45 @@
+.about-section {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+.about-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+.about-card.reverse {
+    flex-direction: row-reverse;
+}
+.about-text {
+    flex: 1;
+}
+.about-text h2 {
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+.about-text p {
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+.about-icon {
+    flex: 0 0 150px;
+    height: 150px;
+    background: rgba(30, 107, 184, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    color: var(--primary-blue);
+}

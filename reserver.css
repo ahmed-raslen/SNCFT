@@ -1,0 +1,28 @@
+.container-large {
+    max-width: 600px;
+}
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+.form-row .input-group {
+    flex: 1;
+}
+select.form-select {
+    width: 100%;
+    padding: 14px 14px 14px 45px;
+    border-radius: 12px;
+    border: 1.5px solid #e1e5eb;
+    background-color: #fafbfc;
+    font-size: 15px;
+    color: var(--text-main);
+    appearance: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+select.form-select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(30, 107, 184, 0.1);
+}

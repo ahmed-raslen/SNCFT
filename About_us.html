@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="nav_about">SNCFT - À Propos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="about_us.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav_left"><a href="Accueil.html"><img src="sncft.png" alt="SNCFT Logo"></a></div>
+        <div class="links">
+            <ul>
+                <li><a href="Accueil.html" data-key="nav_home">Accueil</a></li>
+                <li><a href="Horaires.html" data-key="nav_schedule">Horaires</a></li>
+                <li><a href="Réserver.html" data-key="nav_book">Réserver</a></li>
+                <li><a href="Réseau.html" data-key="nav_network">Réseau</a></li>
+                <li><a href="About_us.html" class="active" data-key="nav_about">About us</a></li>
+            </ul>
+        </div>
+        <div class="nav_right">
+            <select id="lang_select">
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+            </select>
+            <div class="user-menu">
+                <div class="user-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="profile-dropdown">
+                    <div class="profile-header">
+                        <div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
+                        <div class="profile-info">
+                            <p class="profile-name" id="profile_name" data-key="profile_guest">Invité</p>
+                            <p class="profile-email" id="profile_email"></p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="profile-links">
+                        <a href="Profil.html" id="profile_page_link" style="display:none;"><i class="fa-solid fa-user-circle"></i> <span data-key="nav_profile">Mon Profil</span></a>
+                        <a href="Profil.html" id="profile_billets" style="display:none;"><i class="fa-solid fa-ticket"></i> <span data-key="profile_reservations">Mes Réservations</span></a>
+                        <a href="connexion.html" id="profile_link"><i class="fa-solid fa-right-to-bracket"></i> <span data-key="profile_login">Se connecter</span></a>
+                        <a href="#" id="profile_logout" style="display:none;" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> <span data-key="profile_logout">Se déconnecter</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="main">
+        <h1 data-key="abt_title">À Propos de la SNCFT</h1>
+        <p class="subtitle" data-key="abt_subtitle">Découvrez notre histoire, notre mission et nos valeurs.</p>
+        
+        <div class="about-section">
+            <div class="about-card">
+                <div class="about-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <div class="about-text">
+                    <h2 data-key="abt_hist_title">Notre Histoire</h2>
+                    <p data-key="abt_hist_desc1">La Société Nationale des Chemins de Fer Tunisiens (SNCFT) a été créée en 1956 pour gérer, exploiter et développer le réseau ferroviaire national. Depuis des décennies, nous sommes le pilier du transport en Tunisie.</p>
+                    <p data-key="abt_hist_desc2">Avec plus de 2000 km de voies ferrées, nous relions chaque jour des milliers de voyageurs et assurons le transport vital de marchandises à travers le pays.</p>
+                </div>
+            </div>
+
+            <div class="about-card reverse">
+                <div class="about-icon"><i class="fa-solid fa-bullseye"></i></div>
+                <div class="about-text">
+                    <h2 data-key="abt_mission_title">Notre Mission</h2>
+                    <p data-key="abt_mission_desc1">Notre objectif est de fournir un service de transport ferroviaire sûr, fiable, confortable et respectueux de l'environnement, répondant aux besoins de nos clients individuels et professionnels.</p>
+                    <p data-key="abt_mission_desc2">Nous nous engageons continuellement à moderniser nos infrastructures et notre flotte pour garantir la meilleure expérience voyageur possible.</p>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <div class="about-icon"><i class="fa-solid fa-leaf"></i></div>
+                <div class="about-text">
+                    <h2 data-key="abt_values_title">Nos Valeurs</h2>
+                    <p data-key="abt_values_desc1"><strong>Sécurité :</strong> La priorité absolue dans toutes nos opérations.</p>
+                    <p data-key="abt_values_desc2"><strong>Ponctualité :</strong> Le respect des horaires pour la satisfaction de nos clients.</p>
+                    <p data-key="abt_values_desc3"><strong>Durabilité :</strong> Un mode de transport écologique contribuant à réduire l'empreinte carbone de la Tunisie.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

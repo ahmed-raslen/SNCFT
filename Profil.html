@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="nav_profile">SNCFT - Mon Profil</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="profil.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav_left"><a href="Accueil.html"><img src="sncft.png" alt="SNCFT Logo"></a></div>
+        <div class="links">
+            <ul>
+                <li><a href="Accueil.html" data-key="nav_home">Accueil</a></li>
+                <li><a href="Horaires.html" data-key="nav_schedule">Horaires</a></li>
+                <li><a href="Réserver.html" data-key="nav_book">Réserver</a></li>
+                <li><a href="Réseau.html" data-key="nav_network">Réseau</a></li>
+                <li><a href="About_us.html" data-key="nav_about">About us</a></li>
+            </ul>
+        </div>
+        <div class="nav_right">
+            <select id="lang_select">
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+            </select>
+            <div class="user-menu">
+                <div class="user-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="profile-dropdown">
+                    <div class="profile-header">
+                        <div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
+                        <div class="profile-info">
+                            <p class="profile-name" id="profile_name" data-key="profile_guest">Invité</p>
+                            <p class="profile-email" id="profile_email"></p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="profile-links">
+                        <a href="Profil.html" id="profile_page_link" style="display:none;"><i
+                                class="fa-solid fa-user-circle"></i> <span data-key="nav_profile">Mon Profil</span></a>
+                        <a href="Profil.html" id="profile_billets" style="display:none;"><i
+                                class="fa-solid fa-ticket"></i> <span data-key="profile_reservations">Mes
+                                Réservations</span></a>
+                        <a href="connexion.html" id="profile_link"><i class="fa-solid fa-right-to-bracket"></i> <span
+                                data-key="profile_login">Se connecter</span></a>
+                        <a href="#" id="profile_logout" style="display:none;" onclick="logoutUser()"><i
+                                class="fa-solid fa-right-from-bracket"></i> <span data-key="profile_logout">Se
+                                déconnecter</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="profile-container">
+        <div class="profile-sidebar">
+            <div class="profile-avatar-large" style="position: relative; cursor: pointer;" title="Changer l'avatar">
+                <label for="avatarUpload"
+                    style="cursor:pointer; width:100%; height:100%; display:flex; align-items:center; justify-content:center; border-radius:50%; overflow:hidden;"
+                    id="avatarLabel">
+                    <i class="fa-solid fa-camera"></i>
+                </label>
+                <input type="file" id="avatarUpload" accept="image/*" style="display:none;"
+                    onchange="uploadAvatar(event)">
+            </div>
+            <p style="font-size: 13px; color: var(--primary-blue); cursor: pointer; margin-top: -10px; margin-bottom: 20px; font-weight: 500;"
+                onclick="document.getElementById('avatarUpload').click()" data-key="change_avatar">Changer la photo de
+                profil</p>
+
+            <h2 id="page_profile_name">Chargement...</h2>
+            <p id="page_profile_email" style="margin-bottom: 5px;"></p>
+
+            <div class="phone-section" style="margin-top: 15px; margin-bottom: 25px;">
+                <p id="page_profile_phone" style="font-weight: 500; color: var(--text-main); margin-bottom: 10px;">
+                    <i class="fa-solid fa-phone" style="color: var(--primary-blue); width: 20px;"></i> <span
+                        id="phone_display" data-key="no_phone">Aucun numéro</span>
+                </p>
+                <button class="btn" id="btn_edit_phone" style="padding: 6px 12px; font-size: 12px;"
+                    onclick="editPhone()" data-key="add_phone">Ajouter un numéro</button>
+                <div id="phone_input_div" style="display:none; margin-top: 10px;">
+                    <input type="tel" id="new_phone" placeholder="Numéro..."
+                        style="padding: 10px; border-radius: 8px; border: 1.5px solid #e1e5eb; width: 100%; margin-bottom: 8px; font-size: 14px;">
+                    <button class="btn" style="padding: 8px 12px; font-size: 13px; width: 100%;" onclick="savePhone()"
+                        data-key="save_phone">Enregistrer</button>
+                </div>
+            </div>
+
+            <button class="btn" style="background-color: #d32f2f; color: white; width: 100%; border: none;"
+                data-key="btn_logout" onclick="logoutUser()">Se déconnecter</button>
+        </div>
+
+        <div class="profile-content">
+            <h2><i class="fa-solid fa-ticket"></i> <span data-key="mes_res_title">Mes Réservations & Billets</span></h2>
+            <div class="ticket-list" id="ticket-list">
+                <!-- Data injected by JS -->
+                <div class="empty-state" id="empty-state">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <p data-key="profil_empty">Vous n'avez aucune réservation en cours.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.activeDbUser) {
+                initProfile(window.activeDbUser);
+            }
+        });
+
+        document.addEventListener('AuthLoaded', () => {
+            if (!window.activeDbUser) {
+                alert("Veuillez vous connecter pour voir votre profil.");
+                window.location.href = 'connexion.html';
+            } else {
+                initProfile(window.activeDbUser);
+            }
+        });
+
+        function initProfile(user) {
+            document.getElementById('page_profile_name').textContent = user.name;
+            document.getElementById('page_profile_email').textContent = user.email;
+
+            if (user.phone) {
+                document.getElementById('phone_display').textContent = user.phone;
+                document.getElementById('btn_edit_phone').style.display = 'inline-block';
+                document.getElementById('btn_edit_phone').textContent = "Modifier";
+            }
+
+            loadReservations(user);
+        }
+
+        function editPhone() {
+            document.getElementById('phone_input_div').style.display = 'block';
+            document.getElementById('btn_edit_phone').style.display = 'none';
+            document.getElementById('new_phone').focus();
+        }
+
+        async function savePhone() {
+            const phone = document.getElementById('new_phone').value;
+            if (phone && window.activeDbUser && window.db) {
+                window.activeDbUser.phone = phone;
+                try {
+                    await window.db.collection('users').doc(window.activeDbUser.email).set({
+                        phone: phone
+                    }, { merge: true });
+
+                    document.getElementById('phone_display').textContent = phone;
+                    document.getElementById('phone_input_div').style.display = 'none';
+                    document.getElementById('btn_edit_phone').style.display = 'inline-block';
+                    document.getElementById('btn_edit_phone').textContent = "Modifier";
+                } catch (err) {
+                    alert("Erreur: " + err.message);
+                }
+            }
+        }
+
+        async function loadReservations(user) {
+            const list = document.getElementById('ticket-list');
+            const empty = document.getElementById('empty-state');
+
+            list.querySelectorAll('.ticket-item').forEach(e => e.remove());
+
+            if (!window.db) return;
+
+            try {
+                const snapshot = await window.db.collection('reservations').where('email', '==', user.email).get();
+                if (!snapshot.empty) {
+                    empty.style.display = 'none';
+                    snapshot.forEach(doc => {
+                        const t = doc.data();
+                        const el = document.createElement('div');
+                        el.className = 'ticket-item';
+
+                        el.innerHTML = `
+                            <div class="ticket-info">
+                                <h4>${t.departure} <i class="fa-solid fa-arrow-right"></i> ${t.arrival}</h4>
+                                <p><i class="fa-regular fa-calendar"></i> ${t.date} | ${t.passengers} Passager(s) | Cl. ${t.trainClass}</p>
+                            </div>
+                            <div style="display:flex; flex-direction:column; align-items:flex-end; gap: 10px;">
+                                <div class="ticket-status">Valide</div>
+                                <button onclick="cancelTicket('${doc.id}')" class="btn" style="background-color: transparent; color: #d32f2f; border: 1px solid #d32f2f; padding: 4px 10px; font-size: 11px; cursor: pointer;" data-key="btn_cancel">Annuler la réservation</button>
+                            </div>
+                        `;
+                        list.appendChild(el);
+                    });
+                } else {
+                    empty.style.display = 'block';
+                }
+            } catch (err) {
+                console.error("Erreur chargement billets:", err);
+            }
+
+            if (typeof setLanguage === 'function') {
+                const lang = document.getElementById('lang_select') ? document.getElementById('lang_select').value : 'fr';
+                setLanguage(lang);
+            }
+        }
+
+        window.cancelTicket = async function (docId) {
+            if (confirm("Confirmer l'annulation de cette réservation ?")) {
+                if (window.db) {
+                    try {
+                        await window.db.collection('reservations').doc(docId).delete();
+                        loadReservations(window.activeDbUser);
+                    } catch (err) {
+                        alert("Erreur: " + err.message);
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

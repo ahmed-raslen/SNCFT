@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="nav_network">SNCFT - Réseau</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="reseau.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav_left"><a href="Accueil.html"><img src="sncft.png" alt="SNCFT Logo"></a></div>
+        <div class="links">
+            <ul>
+                <li><a href="Accueil.html" data-key="nav_home">Accueil</a></li>
+                <li><a href="Horaires.html" data-key="nav_schedule">Horaires</a></li>
+                <li><a href="Réserver.html" data-key="nav_book">Réserver</a></li>
+                <li><a href="Réseau.html" class="active" data-key="nav_network">Réseau</a></li>
+                <li><a href="About_us.html" data-key="nav_about">About us</a></li>
+            </ul>
+        </div>
+        <div class="nav_right">
+            <select id="lang_select">
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+            </select>
+            <div class="user-menu">
+                <div class="user-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="profile-dropdown">
+                    <div class="profile-header">
+                        <div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
+                        <div class="profile-info">
+                            <p class="profile-name" id="profile_name" data-key="profile_guest">Invité</p>
+                            <p class="profile-email" id="profile_email"></p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="profile-links">
+                        <a href="Profil.html" id="profile_page_link" style="display:none;"><i class="fa-solid fa-user-circle"></i> <span data-key="nav_profile">Mon Profil</span></a>
+                        <a href="Profil.html" id="profile_billets" style="display:none;"><i class="fa-solid fa-ticket"></i> <span data-key="profile_reservations">Mes Réservations</span></a>
+                        <a href="connexion.html" id="profile_link"><i class="fa-solid fa-right-to-bracket"></i> <span data-key="profile_login">Se connecter</span></a>
+                        <a href="#" id="profile_logout" style="display:none;" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> <span data-key="profile_logout">Se déconnecter</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="main">
+        <h1 data-key="net_title">Notre Réseau Ferroviaire</h1>
+        <p class="subtitle" data-key="net_subtitle">Découvrez l'étendue de nos lignes couvrant toute la Tunisie</p>
+        
+        <div class="network-grid">
+            <div class="network-card">
+                <h3 data-key="line_north"><i class="fa-solid fa-train-subway"></i> Ligne Nord</h3>
+                <p data-key="line_north_desc">Relie la capitale aux régions nordiques avec des trains rapides express et omnibus.</p>
+                <div class="line-stops">
+                    <div class="stop"><i class="fa-solid fa-circle-dot"></i><span>Tunis</span></div>
+                    <div class="stop"><i class="fa-solid fa-ellipsis-vertical" style="color:#ccc;"></i></div>
+                    <div class="stop"><i class="fa-solid fa-circle"></i><span>Bizerte</span></div>
+                    <div class="stop"><i class="fa-solid fa-ellipsis-vertical" style="color:#ccc;"></i></div>
+                    <div class="stop"><i class="fa-solid fa-circle-dot"></i><span>Ghardimaou</span></div>
+                </div>
+            </div>
+
+            <div class="network-card orange">
+                <h3 data-key="line_south"><i class="fa-solid fa-train-subway"></i> Ligne Sud</h3>
+                <p data-key="line_south_desc">Le grand axe ferroviaire reliant Tunis au Sud, traversant le Sahel.</p>
+                <div class="line-stops">
+                    <div class="stop"><i class="fa-solid fa-circle-dot"></i><span>Tunis</span></div>
+                    <div class="stop"><i class="fa-solid fa-ellipsis-vertical" style="color:#ccc;"></i></div>
+                    <div class="stop"><i class="fa-solid fa-circle"></i><span>Sousse</span></div>
+                    <div class="stop"><i class="fa-solid fa-ellipsis-vertical" style="color:#ccc;"></i></div>
+                    <div class="stop"><i class="fa-solid fa-circle"></i><span>Sfax</span></div>
+                    <div class="stop"><i class="fa-solid fa-ellipsis-vertical" style="color:#ccc;"></i></div>
+                    <div class="stop"><i class="fa-solid fa-circle-dot"></i><span>Gabès</span></div>
+                </div>
+            </div>
+
+            <div class="network-card green">
+                <h3 data-key="line_sahel"><i class="fa-solid fa-train-tram"></i> Métro du Sahel</h3>
+                <p data-key="line_sahel_desc">Service régional de banlieue reliant les villes clés de la côte centre-est.</p>
+                <div class="line-stops">
+                    <div class="stop"><i class="fa-solid fa-circle-dot"></i><span>Sousse (Bab Jedid)</span></div>
+                    <div class="stop"><i class="fa-solid fa-ellipsis-vertical" style="color:#ccc;"></i></div>
+                    <div class="stop"><i class="fa-solid fa-circle"></i><span>Aéroport Monastir</span></div>
+                    <div class="stop"><i class="fa-solid fa-ellipsis-vertical" style="color:#ccc;"></i></div>
+                    <div class="stop"><i class="fa-solid fa-circle"></i><span>Monastir</span></div>
+                    <div class="stop"><i class="fa-solid fa-ellipsis-vertical" style="color:#ccc;"></i></div>
+                    <div class="stop"><i class="fa-solid fa-circle-dot"></i><span>Mahdia</span></div>
+                </div>
+            </div>
+            
+            <div class="network-card purple">
+                <h3 data-key="line_banlieue"><i class="fa-solid fa-train"></i> Banlieue Tunis</h3>
+                <p data-key="line_banlieue_desc">Service rapide électrique pour les déplacements urbains dans le grand Tunis.</p>
+                <div class="line-stops">
+                    <div class="stop"><i class="fa-solid fa-circle-dot"></i><span>Tunis Marine</span></div>
+                    <div class="stop"><i class="fa-solid fa-ellipsis-vertical" style="color:#ccc;"></i></div>
+                    <div class="stop"><i class="fa-solid fa-circle"></i><span>Goulette</span></div>
+                    <div class="stop"><i class="fa-solid fa-ellipsis-vertical" style="color:#ccc;"></i></div>
+                    <div class="stop"><i class="fa-solid fa-circle"></i><span>Carthage</span></div>
+                    <div class="stop"><i class="fa-solid fa-ellipsis-vertical" style="color:#ccc;"></i></div>
+                    <div class="stop"><i class="fa-solid fa-circle-dot"></i><span>La Marsa</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

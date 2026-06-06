@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="title">SNCFT - Inscription</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav_left"><img src="sncft.png" alt=""></div>
+        <div class="links">
+            <ul>
+                <li><a href="Accueil.html" data-key="nav_home">Accueil</a></li>
+                <li><a href="Horaires.html" data-key="nav_schedule">Horaires</a></li>
+                <li><a href="Réserver.html" data-key="nav_book">Réserver</a></li>
+                <li><a href="Réseau.html" data-key="nav_network">Réseau</a></li>
+                <li><a href="About_us.html" data-key="nav_about">About us</a></li>
+            </ul>
+        </div>
+        <div class="nav_right">
+            <select id="lang_select">
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+            </select>
+            <div class="user-menu">
+                <div class="user-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="profile-dropdown">
+                    <div class="profile-header">
+                        <div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
+                        <div class="profile-info">
+                            <p class="profile-name" id="profile_name" data-key="profile_guest">Invité</p>
+                            <p class="profile-email" id="profile_email"></p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="profile-links">
+                        <a href="Profil.html" id="profile_page_link" style="display:none;"><i class="fa-solid fa-user-circle"></i> <span data-key="nav_profile">Mon Profil</span></a>
+                        <a href="Profil.html" id="profile_billets" style="display:none;"><i class="fa-solid fa-ticket"></i> <span data-key="profile_reservations">Mes Réservations</span></a>
+                        <a href="connexion.html" id="profile_link"><i class="fa-solid fa-right-to-bracket"></i> <span data-key="profile_login">Se connecter</span></a>
+                        <a href="#" id="profile_logout" style="display:none;" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> <span data-key="profile_logout">Se déconnecter</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <section class="main">
+        <h1 data-key="title">Inscription</h1>
+        <div class="container">
+            <form action="">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" data-key="name" placeholder="Nom" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" data-key="email" placeholder="Adresse e-mail" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" data-key="password" placeholder="Mot de passe" required>
+                </div>
+                <div class="checkbox-box">
+                    <input type="checkbox" id="robot">
+                    <label data-key="robot">Je ne suis pas un robot</label>
+                </div>
+
+                <button type="submit" class="btn" data-key="signup">S'inscrire</button>
+                <button type="button" class="btn btn-google" data-key="btn_google" style="background-color: white; color: #333; margin-top: 10px; border: 1px solid #ccc; font-weight: 600;"><i class="fa-brands fa-google" style="color: #DB4437; font-size: 18px; margin-right: 8px;"></i> Continuer avec Google</button>
+            </form>
+            <a href="connexion.html" class="login_link" data-key="login">Vous avez déjà un compte ?</a>
+        </div>
+    </section>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

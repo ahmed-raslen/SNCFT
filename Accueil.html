@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="nav_home">SNCFT - Accueil</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="accueil.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav_left"><a href="Accueil.html"><img src="sncft.png" alt="SNCFT Logo"></a></div>
+        <div class="links">
+            <ul>
+                <li><a href="Accueil.html" class="active" data-key="nav_home">Accueil</a></li>
+                <li><a href="Horaires.html" data-key="nav_schedule">Horaires</a></li>
+                <li><a href="Réserver.html" data-key="nav_book">Réserver</a></li>
+                <li><a href="Réseau.html" data-key="nav_network">Réseau</a></li>
+                <li><a href="About_us.html" data-key="nav_about">About us</a></li>
+            </ul>
+        </div>
+        <div class="nav_right">
+            <select id="lang_select">
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+            </select>
+            <div class="user-menu">
+                <div class="user-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="profile-dropdown">
+                    <div class="profile-header">
+                        <div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
+                        <div class="profile-info">
+                            <p class="profile-name" id="profile_name" data-key="profile_guest">Invité</p>
+                            <p class="profile-email" id="profile_email"></p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="profile-links">
+                        <a href="Profil.html" id="profile_page_link" style="display:none;"><i class="fa-solid fa-user-circle"></i> <span data-key="nav_profile">Mon Profil</span></a>
+                        <a href="Profil.html" id="profile_billets" style="display:none;"><i class="fa-solid fa-ticket"></i> <span data-key="profile_reservations">Mes Réservations</span></a>
+                        <a href="connexion.html" id="profile_link"><i class="fa-solid fa-right-to-bracket"></i> <span data-key="profile_login">Se connecter</span></a>
+                        <a href="#" id="profile_logout" style="display:none;" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> <span data-key="profile_logout">Se déconnecter</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-text">
+            <h1 data-key="hero_title">Voyagez confortablement avec SNCFT</h1>
+            <p data-key="hero_subtitle">Découvrez la beauté de la Tunisie à travers notre réseau ferroviaire étendu et fiable.</p>
+            <div class="hero-buttons">
+                <button class="btn" style="width: auto; padding: 14px 24px;" onclick="window.location.href='Réserver.html'" data-key="hero_btn_book">Réserver un billet</button>
+                <button class="btn btn-outline" style="width: auto; padding: 14px 24px;" onclick="window.location.href='Horaires.html'" data-key="hero_btn_schedule">Voir les horaires</button>
+            </div>
+        </div>
+        
+        <div class="hero-widget container" style="margin: 0;">
+            <h3 style="margin-bottom: 20px; color: var(--primary-dark);" data-key="quick_search">Recherche Rapide</h3>
+            <div class="input-group">
+                <i class="fa-solid fa-location-dot"></i>
+                <input type="text" placeholder="Départ (ex: Tunis)" data-key="placeholder_from">
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-location-arrow"></i>
+                <input type="text" placeholder="Arrivée (ex: Sousse)" data-key="placeholder_to">
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-calendar-days"></i>
+                <input type="text" onfocus="(this.type='date')" onblur="(this.type='text')" placeholder="Date de départ" data-key="placeholder_date">
+            </div>
+            <button class="btn" data-key="search_btn">Rechercher</button>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <i class="fa-solid fa-train"></i>
+            <h3 data-key="feat1_title">Réseau Étendu</h3>
+            <p data-key="feat1_desc">Connectez-vous aux principales villes de la Tunisie avec des trains modernes et rapides.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-clock"></i>
+            <h3 data-key="feat2_title">Ponctualité</h3>
+            <p data-key="feat2_desc">Des horaires respectés pour que vous arriviez toujours à destination à l'heure prévue.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3 data-key="feat3_title">Sécurité Maximale</h3>
+            <p data-key="feat3_desc">Profitez d'un voyage serein avec des normes de sécurité rigoureuses à bord.</p>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
